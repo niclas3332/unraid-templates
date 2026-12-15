@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/niclas3332/wavehouse/issues</Support>
   <Project>https://github.com/niclas3332/wavehouse</Project>
-  <ReadMe>https://github.com/niclas3332/wavehouse#readme</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/niclas3332/wavehouse/main/README.md</ReadMe>
   <Overview>Self-hosted music library in the style of a streaming app. wavehouse downloads the songs of your playlists from YouTube Music, SoundCloud and Bandcamp, removes silence, stores them as M4A and plays them in the browser or as an installed app, also offline.[br][br]
 Sources: YouTube playlists, the playlists and liked songs of a YourSpotify-MCP server, a direct Spotify login, single songs from the search, and your own files.[br][br]
 Requirements: a PostgreSQL database (16 or newer, e.g. the official postgres container). Full guide: see the README.</Overview>
@@ -21,6 +21,12 @@ Requirements: a PostgreSQL database (16 or newer, e.g. the official postgres con
   <PostArgs/>
   <CPUset/>
   <Requires>A PostgreSQL database (16 or newer).</Requires>
+  <ExtraSearchTerms>music streaming playlists youtube soundcloud bandcamp spotify yt-dlp offline</ExtraSearchTerms>
+  <License>MIT</License>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/wavehouse/main/docs/screenshots/desktop-home.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/wavehouse/main/docs/screenshots/desktop-playlist.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/wavehouse/main/docs/screenshots/desktop-search.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/wavehouse/main/docs/screenshots/mobile-player.png</Screenshot>
   <Config Name="Web UI port" Target="8080" Default="8080" Mode="tcp" Description="Port of the web UI" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Base URL" Target="BASE_URL" Default="" Mode="" Description="URL you open the app with, without a slash at the end, e.g. https://music.example.com or http://192.168.1.10:8080. https enables secure cookies." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Database URL" Target="DATABASE_URL" Default="" Mode="" Description="PostgreSQL connection, e.g. postgres://wavehouse:PASSWORD@192.168.1.10:5432/wavehouse?sslmode=disable" Type="Variable" Display="always" Required="true" Mask="true"></Config>

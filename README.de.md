@@ -16,6 +16,15 @@ In Unraid **Apps** öffnen und nach der App suchen. Ohne Community Applications:
 
 Die Einrichtung jeder App (Datenbank, URLs, Geheimnisse) steht in ihrem README.
 
+## Pflege
+
+Dieses Repo folgt dem Aufbau des [Community-Apps-Starters](https://github.com/unraid/unraid-community-apps-starter):
+
+- `ca_profile.xml` und `icon.svg` bleiben im Hauptordner.
+- Eine XML-Datei pro Docker-App unter `templates/`. Jede App braucht ein `<Repository>`-Tag.
+- Jede `TemplateURL` zeigt auf die Raw-GitHub-URL ihrer eigenen XML-Datei.
+- Nach einer Änderung auf [ca.unraid.net/submit](https://ca.unraid.net/submit) **Validate** und **Scan** ausführen.
+
 ## Hilfe
 
 Fehler und Fragen bitte als GitHub-Issue bei der jeweiligen App melden.

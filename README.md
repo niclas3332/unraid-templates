@@ -16,6 +16,15 @@ In Unraid, open **Apps** and search for the app. Without Community Applications:
 
 The setup of each app (database, URLs, secrets) is described in its README.
 
+## Maintaining
+
+This repository follows the layout of the [Community Apps starter](https://github.com/unraid/unraid-community-apps-starter):
+
+- `ca_profile.xml` and `icon.svg` stay in the repository root.
+- One XML file per Docker app under `templates/`. Every app needs a `<Repository>` tag.
+- Each `TemplateURL` points at the raw GitHub URL of its own XML file.
+- After a change, run **Validate** and **Scan** at [ca.unraid.net/submit](https://ca.unraid.net/submit).
+
 ## Support
 
 Bug reports and questions go to the GitHub issues of the app.
