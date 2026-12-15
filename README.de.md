@@ -8,6 +8,7 @@ Docker-Vorlagen für Unraid Community Applications.
 |---|---|---|
 | [wavehouse](https://github.com/niclas3332/wavehouse) | Deine eigene Musik-Streaming-App: die Songs deiner Playlists als Dateien auf deinem Server, abgespielt im Browser oder als App auf dem Handy, auch offline. | [`templates/wavehouse.xml`](templates/wavehouse.xml) |
 | [YourSpotify-extended](https://github.com/niclas3332/YourSpotify-extended) | Selbst gehostete Spotify-Statistiken mit MCP-Server, damit Claude oder ChatGPT deinen Hörverlauf lesen und Spotify steuern können. | [`templates/yourspotify-extended.xml`](templates/yourspotify-extended.xml) |
+| [nginx-proxy-manager-extended](https://github.com/niclas3332/nginx-proxy-manager-extended) | Reverse-Proxy-Verwaltung mit nginx: Proxy-, Weiterleitungs- und Stream-Hosts, Zugriffslisten, Netzbeschränkung pro Host und eine REST-API. Frühe Version, Weboberfläche und HTTPS-Zertifikate folgen. | [`templates/nginx-proxy-manager-extended.xml`](templates/nginx-proxy-manager-extended.xml) |
 
 ## Installieren
 
