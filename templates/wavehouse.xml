@@ -11,7 +11,7 @@
   <Project>https://github.com/niclas3332/wavehouse</Project>
   <ReadMe>https://raw.githubusercontent.com/niclas3332/wavehouse/main/README.md</ReadMe>
   <Overview>Self-hosted music library in the style of a streaming app. wavehouse downloads the songs of your playlists from YouTube Music, SoundCloud and Bandcamp, removes silence, stores them as M4A and plays them in the browser or as an installed app, also offline.[br][br]
-Sources: YouTube playlists, the playlists and liked songs of a YourSpotify-MCP server, a direct Spotify login, single songs from the search, and your own files.[br][br]
+Sources: YouTube playlists, the playlists and liked songs of a YourSpotify-extended server, a direct Spotify login, single songs from the search, and your own files.[br][br]
 Requirements: a PostgreSQL database (16 or newer, e.g. the official postgres container). Full guide: see the README.</Overview>
   <Category>MediaApp:Music MediaServer:Music</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>

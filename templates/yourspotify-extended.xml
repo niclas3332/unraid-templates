@@ -1,32 +1,32 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>yourspotify-mcp</Name>
-  <Repository>ghcr.io/niclas3332/yourspotify-mcp:latest</Repository>
-  <Registry>https://github.com/niclas3332/yourspotify-mcp/pkgs/container/yourspotify-mcp</Registry>
+  <Name>yourspotify-extended</Name>
+  <Repository>ghcr.io/niclas3332/yourspotify-extended:latest</Repository>
+  <Registry>https://github.com/niclas3332/YourSpotify-extended/pkgs/container/yourspotify-extended</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/niclas3332/yourspotify-mcp/issues</Support>
-  <Project>https://github.com/niclas3332/yourspotify-mcp</Project>
-  <ReadMe>https://raw.githubusercontent.com/niclas3332/yourspotify-mcp/main/README.md</ReadMe>
+  <Support>https://github.com/niclas3332/YourSpotify-extended/issues</Support>
+  <Project>https://github.com/niclas3332/YourSpotify-extended</Project>
+  <ReadMe>https://raw.githubusercontent.com/niclas3332/YourSpotify-extended/main/README.md</ReadMe>
   <Overview>Self-hosted Spotify statistics (a Go rewrite of your_spotify) with an MCP server, so Claude or ChatGPT can read your listening history and control Spotify: playlists, liked songs, playback.[br][br]
 Extras: skip tracker, listening sources, superlikes and moods, playlist backups with restore, library cleanup, forgotten favorites, listening calendar, Spotify top lists over time, AI-built Wrapped pages and import of the Spotify data export.[br][br]
 Requirements: a PostgreSQL database (16 or newer, e.g. the official postgres container) and a Spotify app from developer.spotify.com with the redirect URI BASE_URL/api/oauth/spotify/callback. The first account that logs in becomes admin. Full guide: see the README.</Overview>
   <Category>MediaApp:Music Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8080]</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/niclas3332/unraid-templates/main/templates/yourspotify-mcp.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/niclas3332/yourspotify-mcp/main/web/public/favicon.svg</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/niclas3332/unraid-templates/main/templates/yourspotify-extended.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/niclas3332/YourSpotify-extended/main/web/public/favicon.svg</Icon>
   <ExtraParams>--stop-timeout=30</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <Requires>A PostgreSQL database (16 or newer) and a Spotify developer app (developer.spotify.com/dashboard).</Requires>
   <ExtraSearchTerms>spotify statistics your_spotify mcp claude chatgpt playlists backup</ExtraSearchTerms>
   <License>GPLv3</License>
-  <Screenshot>https://raw.githubusercontent.com/niclas3332/yourspotify-mcp/main/docs/screenshots/desktop-home.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/niclas3332/yourspotify-mcp/main/docs/screenshots/desktop-top-songs.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/niclas3332/yourspotify-mcp/main/docs/screenshots/desktop-calendar.png</Screenshot>
-  <Screenshot>https://raw.githubusercontent.com/niclas3332/yourspotify-mcp/main/docs/screenshots/mobile-home.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/YourSpotify-extended/main/docs/screenshots/desktop-home.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/YourSpotify-extended/main/docs/screenshots/desktop-top-songs.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/YourSpotify-extended/main/docs/screenshots/desktop-calendar.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/YourSpotify-extended/main/docs/screenshots/mobile-home.png</Screenshot>
   <Config Name="Web UI port" Target="8080" Default="8080" Mode="tcp" Description="Port of the web UI, REST API and MCP server" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Base URL" Target="BASE_URL" Default="" Mode="" Description="URL you open the app with, without a slash at the end, e.g. https://music.example.com or http://192.168.1.10:8080. Used for the Spotify redirect and OAuth. Claude and ChatGPT need a public HTTPS URL." Type="Variable" Display="always" Required="true" Mask="false"></Config>
   <Config Name="Database URL" Target="DATABASE_URL" Default="" Mode="" Description="PostgreSQL connection, e.g. postgres://yourspotify:PASSWORD@postgres-host:5432/yourspotify?sslmode=disable" Type="Variable" Display="always" Required="true" Mask="true"></Config>

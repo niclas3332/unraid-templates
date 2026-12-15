@@ -4,7 +4,7 @@
     Templates for the self-hosted apps of niclas3332:
 
     - **wavehouse**: your own music streaming app. It keeps the songs of your playlists as files on your server and plays them in the browser or as an app on your phone, also offline.
-    - **YourSpotify-MCP**: Spotify statistics with an MCP server, so Claude or ChatGPT can read your listening history and control Spotify.
+    - **YourSpotify-extended**: Spotify statistics with an MCP server, so Claude or ChatGPT can read your listening history and control Spotify.
 
     Support and bug reports: the GitHub issues of each app.
   </Profile>
