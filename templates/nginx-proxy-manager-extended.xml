@@ -11,7 +11,8 @@
   <Project>https://github.com/niclas3332/nginx-proxy-manager-extended</Project>
   <ReadMe>https://raw.githubusercontent.com/niclas3332/nginx-proxy-manager-extended/main/README.md</ReadMe>
   <Overview>Reverse proxy manager in the spirit of Nginx Proxy Manager, written in Go with nginx inside. Proxy, redirect, stream (TCP/UDP) and 404 hosts, access lists with basic auth and IP rules, per-host network restriction (everyone, local network, VPN, own ranges) and trusted proxy profiles (Cloudflare ranges are updated daily). Every change is tested with nginx -t before it is saved, with a dry run and a diff.[br][br]
-Early version: hosts are managed through the REST API (OpenAPI docs on the admin port under /api/docs). HTTPS certificates, the web interface and request analytics come in later versions.[br][br]
+HTTPS with Let's Encrypt certificates (HTTP-01, or DNS-01 with every lego DNS provider, also wildcards), automatic renewal and uploaded certificates. The admin API can also be published under your own domain as an admin host.[br][br]
+Early version: everything is managed through the REST API (OpenAPI docs on the admin port under /api/docs). The web interface and request analytics come in later versions.[br][br]
 Admin port: HTTPS with a self-signed certificate, reachable only from private networks by default. On first start the log shows a setup code to create the admin account. Full guide: see the README.</Overview>
   <Category>Network:Proxy Network:Web Security:</Category>
   <WebUI>https://[IP]:[PORT:8081]/api/docs</WebUI>
@@ -20,12 +21,13 @@ Admin port: HTTPS with a self-signed certificate, reachable only from private ne
   <ExtraParams>--user 99:100 --stop-timeout=30</ExtraParams>
   <PostArgs/>
   <CPUset/>
-  <ExtraSearchTerms>nginx reverse proxy manager npm proxy hosts access list cloudflare stream</ExtraSearchTerms>
+  <ExtraSearchTerms>nginx reverse proxy manager npm proxy hosts access list cloudflare stream letsencrypt ssl certificate</ExtraSearchTerms>
   <License>MIT</License>
   <Config Name="HTTP port" Target="8080" Default="1880" Mode="tcp" Description="Public HTTP port of the proxy. Forward port 80 of your router to this port." Type="Port" Display="always" Required="true" Mask="false">1880</Config>
+  <Config Name="HTTPS port" Target="8443" Default="18443" Mode="tcp" Description="Public HTTPS port of the proxy. Forward port 443 of your router to this port." Type="Port" Display="always" Required="true" Mask="false">18443</Config>
   <Config Name="Admin port" Target="8081" Default="8081" Mode="tcp" Description="Admin API (HTTPS, self-signed certificate). Do not forward this port to the internet." Type="Port" Display="always" Required="true" Mask="false">8081</Config>
   <Config Name="Master key" Target="NPME_MASTER_KEY" Default="" Mode="" Description="Just random text of at least 32 characters, nothing special (any password generator, or: openssl rand -hex 32). Keep a copy: without it stored passwords and API keys can't be decrypted." Type="Variable" Display="always" Required="true" Mask="true"></Config>
-  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/nginx-proxy-manager-extended" Mode="rw" Description="Database, nginx configuration and the admin certificate" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/nginx-proxy-manager-extended</Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/nginx-proxy-manager-extended" Mode="rw" Description="Database, nginx configuration and certificates" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/nginx-proxy-manager-extended</Config>
   <Config Name="Time zone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Time zone of the container" Type="Variable" Display="always" Required="false" Mask="false">Europe/Berlin</Config>
   <Config Name="Admin allowlist" Target="NPME_ADMIN_ALLOW" Default="" Mode="" Description="Optional: comma-separated networks that may reach the admin port, e.g. 192.168.1.0/24. Empty = loopback and private networks." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Log level" Target="NPME_LOG_LEVEL" Default="info" Mode="" Description="debug, info, warn or error" Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
