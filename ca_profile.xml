@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Unraid templates for the self-hosted apps of niclas3332: wavehouse, a music streaming app that keeps the songs of your playlists as files on your server, and YourSpotify-MCP, Spotify statistics with an MCP server for Claude and ChatGPT. Support and bug reports: the GitHub issues of each app.</Profile>
+  <Icon>https://github.com/niclas3332.png</Icon>
+  <WebPage>https://github.com/niclas3332/unraid-templates</WebPage>
+</CommunityApplications>

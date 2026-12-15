@@ -1,0 +1,21 @@
+[Deutsch](README.de.md) | **English**
+
+# Unraid templates
+
+Docker templates for Unraid Community Applications.
+
+| App | What it does | Template |
+|---|---|---|
+| [wavehouse](https://github.com/niclas3332/wavehouse) | Your own music streaming app: the songs of your playlists as files on your server, played in the browser or as an app on your phone, also offline. | [`templates/wavehouse.xml`](templates/wavehouse.xml) |
+| [YourSpotify-MCP](https://github.com/niclas3332/yourspotify-mcp) | Self-hosted Spotify statistics with an MCP server, so Claude or ChatGPT can read your listening history and control Spotify. | [`templates/yourspotify-mcp.xml`](templates/yourspotify-mcp.xml) |
+
+## Install
+
+In Unraid, open **Apps** and search for the app. Without Community Applications: copy the XML file to
+`/boot/config/plugins/dockerMan/templates-user/my-<app>.xml`, then **Docker → Add Container** and pick the template.
+
+The setup of each app (database, URLs, secrets) is described in its README.
+
+## Support
+
+Bug reports and questions go to the GitHub issues of the app.
