@@ -41,6 +41,7 @@ Admin port 8081: reachable only from private networks by default; do not forward
   <Config Name="MaxMind account ID" Target="NPME_MAXMIND_ACCOUNT_ID" Default="" Mode="" Description="Optional: use MaxMind GeoLite2 instead of DB-IP (set both account ID and license key)" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="MaxMind license key" Target="NPME_MAXMIND_LICENSE_KEY" Default="" Mode="" Description="Optional: MaxMind license key (with the account ID)" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="Public metrics" Target="NPME_METRICS_PUBLIC" Default="0" Mode="" Description="1 = /metrics on the admin port without a token (for Prometheus in your LAN)" Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Update check" Target="NPME_UPDATE_CHECK" Default="on" Mode="" Description="Daily check for new npme releases on GitHub (notification only). off = never contact GitHub." Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
   <Config Name="Container HTTP port" Target="NPME_HTTP_PORT" Default="" Mode="" Description="Only with your own IP (Custom: br0): 80. Empty = 8080." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Container HTTPS port" Target="NPME_HTTPS_PORT" Default="" Mode="" Description="Only with your own IP (Custom: br0): 443. Empty = 8443." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 </Container>
