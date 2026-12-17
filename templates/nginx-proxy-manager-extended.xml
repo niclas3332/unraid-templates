@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>nginx-proxy-manager-extended</Name>
+  <Repository>ghcr.io/niclas3332/nginx-proxy-manager-extended:latest</Repository>
+  <Registry>https://github.com/niclas3332/nginx-proxy-manager-extended/pkgs/container/nginx-proxy-manager-extended</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/niclas3332/nginx-proxy-manager-extended/issues</Support>
+  <Project>https://github.com/niclas3332/nginx-proxy-manager-extended</Project>
+  <ReadMe>https://github.com/niclas3332/nginx-proxy-manager-extended/blob/main/docs/setup.md</ReadMe>
+  <Overview>Reverse proxy manager in the spirit of Nginx Proxy Manager, written in Go with nginx inside. Proxy, redirect, stream (TCP/UDP) and 404 hosts, access lists with basic auth and IP rules, per-host network restriction (everyone, local network, VPN, own ranges) and trusted proxy profiles. Every change is tested with nginx -t before it is saved, with a dry run and a diff.[br][br]
+HTTPS with Let's Encrypt certificates (HTTP-01, or DNS-01 with every lego DNS provider, also wildcards), automatic renewal and uploaded certificates.[br][br]
+Web UI with a setup wizard, request analytics (visitors, pages, referrers, countries, live view) with selectable anonymization, an MCP server for AI assistants, a REST API with OpenAPI docs, passkey sign-in and an importer for an existing Nginx Proxy Manager configuration.[br][br]
+On first start the log shows a setup code. Open the WebUI (admin port, self-signed certificate), enter the code and follow the setup wizard. Step-by-step guide: docs/setup.md in the project.[br][br]
+Admin port 8081: reachable only from private networks by default; do not forward it to the internet. The setup wizard can limit it further once the admin page runs under your own domain.</Overview>
+  <Category>Network:Proxy Network:Web Security:</Category>
+  <WebUI>https://[IP]:[PORT:8081]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/niclas3332/unraid-templates/main/templates/nginx-proxy-manager-extended.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/niclas3332/nginx-proxy-manager-extended/main/web/public/favicon.svg</Icon>
+  <ExtraParams>--user 99:100 --stop-timeout=30 --sysctl net.unix.max_dgram_qlen=512 --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <ExtraSearchTerms>nginx reverse proxy manager npm proxy hosts access list cloudflare stream letsencrypt ssl certificate analytics mcp</ExtraSearchTerms>
+  <License>MIT</License>
+  <Config Name="HTTP port" Target="8080" Default="1880" Mode="tcp" Description="Public HTTP port of the proxy. Forward port 80 of your router to this port." Type="Port" Display="always" Required="true" Mask="false">1880</Config>
+  <Config Name="HTTPS port" Target="8443" Default="18443" Mode="tcp" Description="Public HTTPS port of the proxy. Forward port 443 of your router to this port." Type="Port" Display="always" Required="true" Mask="false">18443</Config>
+  <Config Name="Admin port" Target="8081" Default="8081" Mode="tcp" Description="Admin page (HTTPS, self-signed certificate). Do not forward this port to the internet." Type="Port" Display="always" Required="true" Mask="false">8081</Config>
+  <Config Name="Master key" Target="NPME_MASTER_KEY" Default="" Mode="" Description="Just random text of at least 32 characters, nothing special (any password generator, or: openssl rand -hex 32). Keep a copy: without it stored passwords and keys can't be decrypted." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/nginx-proxy-manager-extended" Mode="rw" Description="Database, analytics, nginx configuration and certificates" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/nginx-proxy-manager-extended</Config>
+  <Config Name="Time zone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Time zone of the container" Type="Variable" Display="always" Required="false" Mask="false">Europe/Berlin</Config>
+  <Config Name="NPM import folder" Target="/import" Default="" Mode="ro" Description="Optional: the appdata folder of your Nginx Proxy Manager, read-only, for the NPM importer" Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Admin allowlist" Target="NPME_ADMIN_ALLOW" Default="" Mode="" Description="Optional: comma-separated networks that may reach the admin port, e.g. 192.0.2.0/24. Empty = loopback and private networks." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Log level" Target="NPME_LOG_LEVEL" Default="info" Mode="" Description="debug, info, warn or error" Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+  <Config Name="Database driver" Target="NPME_DB_DRIVER" Default="sqlite" Mode="" Description="sqlite (file in App data) or postgres" Type="Variable" Display="advanced" Required="false" Mask="false">sqlite</Config>
+  <Config Name="Database DSN" Target="NPME_DB_DSN" Default="" Mode="" Description="Only for postgres, e.g. postgres://npme:PASSWORD@db.example.com:5432/npme?sslmode=disable. Empty = SQLite file in App data." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Import path" Target="NPME_IMPORT_PATH" Default="/import" Mode="" Description="Folder inside the container that the NPM importer reads" Type="Variable" Display="advanced" Required="false" Mask="false">/import</Config>
+  <Config Name="Analytics" Target="NPME_ANALYTICS" Default="on" Mode="" Description="on or off: store request analytics" Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
+  <Config Name="GeoIP" Target="NPME_GEOIP" Default="on" Mode="" Description="on or off: countries in analytics (DB-IP Lite, downloaded monthly)" Type="Variable" Display="advanced" Required="false" Mask="false">on</Config>
+  <Config Name="MaxMind account ID" Target="NPME_MAXMIND_ACCOUNT_ID" Default="" Mode="" Description="Optional: use MaxMind GeoLite2 instead of DB-IP (set both account ID and license key)" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="MaxMind license key" Target="NPME_MAXMIND_LICENSE_KEY" Default="" Mode="" Description="Optional: MaxMind license key (with the account ID)" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Public metrics" Target="NPME_METRICS_PUBLIC" Default="0" Mode="" Description="1 = /metrics on the admin port without a token (for Prometheus in your LAN)" Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Container HTTP port" Target="NPME_HTTP_PORT" Default="" Mode="" Description="Only with your own IP (Custom: br0): 80. Empty = 8080." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Container HTTPS port" Target="NPME_HTTPS_PORT" Default="" Mode="" Description="Only with your own IP (Custom: br0): 443. Empty = 8443." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
