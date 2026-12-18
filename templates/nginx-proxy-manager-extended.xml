@@ -9,6 +9,8 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/niclas3332/nginx-proxy-manager-extended/issues</Support>
   <Project>https://github.com/niclas3332/nginx-proxy-manager-extended</Project>
+  <DonateText>Support npme with GitHub Sponsors (PayPal: paypal.me/niclas3332)</DonateText>
+  <DonateLink>https://github.com/sponsors/niclas3332</DonateLink>
   <ReadMe>https://github.com/niclas3332/nginx-proxy-manager-extended/blob/main/docs/setup.md</ReadMe>
   <Overview>Reverse proxy manager in the spirit of Nginx Proxy Manager, written in Go with nginx inside. Proxy, redirect, stream (TCP/UDP) and 404 hosts, access lists with basic auth and IP rules, per-host network restriction (everyone, local network, VPN, own ranges) and trusted proxy profiles. Every change is tested with nginx -t before it is saved, with a dry run and a diff.[br][br]
 HTTPS with Let's Encrypt certificates (HTTP-01, or DNS-01 with every lego DNS provider, also wildcards), automatic renewal and uploaded certificates.[br][br]
