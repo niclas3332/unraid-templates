@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kanutime</Name>
+  <Repository>ghcr.io/niclas3332/kanutime:latest</Repository>
+  <Registry>https://github.com/niclas3332/kanutime/pkgs/container/kanutime</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/niclas3332/kanutime/issues</Support>
+  <Project>https://github.com/niclas3332/kanutime</Project>
+  <ReadMe>https://raw.githubusercontent.com/niclas3332/kanutime/master/README.md</ReadMe>
+  <Overview>Self-hosted coding statistics, compatible with every WakaTime plugin. KanuTime is a fork of wakapi with a new dashboard: change against the previous period, AI coding (tokens, cost, prompts, AI vs. human lines), sessions, a calendar, goals, GitHub commits and pull requests next to your coding time, shareable cards with secret URLs, and a UI in English and German.[br][br]
+Point your WakaTime plugins at http://YOUR-SERVER:3000/api (api_url in ~/.wakatime.cfg) and use the API key from the web UI.[br][br]
+Database: SQLite in the data folder by default. For MySQL/MariaDB or PostgreSQL set Database type, host, port, name, user and password. An existing wakapi database works as is: KanuTime only adds tables.[br][br]
+GitHub integration: set Secrets key (openssl rand -base64 32), then each user enters a read-only token in Settings → GitHub. Keep the key: a new one makes the stored tokens unreadable.</Overview>
+  <Category>Productivity: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/niclas3332/unraid-templates/main/templates/kanutime.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/niclas3332/kanutime/master/static/assets/images/icon-512x512.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <ExtraSearchTerms>wakatime wakapi coding statistics time tracking ai claude codex github developer</ExtraSearchTerms>
+  <License>MIT</License>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/kanutime/master/docs/screenshots/dashboard.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/kanutime/master/docs/screenshots/ai.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/niclas3332/kanutime/master/docs/screenshots/calendar.png</Screenshot>
+  <Config Name="Web UI port" Target="3000" Default="3000" Mode="tcp" Description="Port of the web UI and the API" Type="Port" Display="always" Required="true" Mask="false">3000</Config>
+  <Config Name="Public URL" Target="WAKAPI_PUBLIC_URL" Default="" Mode="" Description="URL you open KanuTime with, without a slash at the end, e.g. https://kanutime.example.com or http://192.168.1.10:3000. Used in mails and shared links." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Password salt" Target="WAKAPI_PASSWORD_SALT" Default="" Mode="" Description="Random string (openssl rand -hex 24). Keep it: a new salt makes every password invalid." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Secrets key" Target="WAKAPI_SECRETS_KEY" Default="" Mode="" Description="Optional, enables the GitHub integration: base64 of 32 random bytes (openssl rand -base64 32). Encrypts the stored GitHub tokens: keep it." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/kanutime" Mode="rw" Description="SQLite database (when Database type is sqlite3)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/kanutime</Config>
+  <Config Name="Allow signup" Target="WAKAPI_ALLOW_SIGNUP" Default="true" Mode="" Description="Let new users create an account. Set to false after you created yours." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Time zone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Time zone of the server (users set their own in the settings)" Type="Variable" Display="always" Required="false" Mask="false">Europe/Berlin</Config>
+  <Config Name="Database type" Target="WAKAPI_DB_TYPE" Default="sqlite3" Mode="" Description="sqlite3, mysql or postgres" Type="Variable" Display="advanced" Required="false" Mask="false">sqlite3</Config>
+  <Config Name="Database name" Target="WAKAPI_DB_NAME" Default="/data/wakapi.db" Mode="" Description="File path for sqlite3, database name for mysql/postgres" Type="Variable" Display="advanced" Required="false" Mask="false">/data/wakapi.db</Config>
+  <Config Name="Database host" Target="WAKAPI_DB_HOST" Default="" Mode="" Description="mysql/postgres only" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Database port" Target="WAKAPI_DB_PORT" Default="" Mode="" Description="mysql/postgres only, e.g. 3306 or 5432" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Database user" Target="WAKAPI_DB_USER" Default="" Mode="" Description="mysql/postgres only" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Database password" Target="WAKAPI_DB_PASSWORD" Default="" Mode="" Description="mysql/postgres only" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Mail enabled" Target="WAKAPI_MAIL_ENABLED" Default="false" Mode="" Description="Password resets and weekly reports by mail" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Mail sender" Target="WAKAPI_MAIL_SENDER" Default="" Mode="" Description="e.g. KanuTime &lt;noreply@example.com&gt;" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP host" Target="WAKAPI_MAIL_SMTP_HOST" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP port" Target="WAKAPI_MAIL_SMTP_PORT" Default="587" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">587</Config>
+  <Config Name="SMTP user" Target="WAKAPI_MAIL_SMTP_USER" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="SMTP password" Target="WAKAPI_MAIL_SMTP_PASS" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="SMTP TLS" Target="WAKAPI_MAIL_SMTP_TLS" Default="false" Mode="" Description="true for implicit TLS (port 465), false for STARTTLS" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Prometheus metrics" Target="WAKAPI_EXPOSE_METRICS" Default="false" Mode="" Description="Expose /api/metrics (needs an API key)" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Insecure cookies" Target="WAKAPI_INSECURE_COOKIES" Default="true" Mode="" Description="Set to false when you open KanuTime via HTTPS (reverse proxy), so login cookies are only sent over HTTPS. Keep true for plain http://IP:port." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Trusted reverse proxy IPs" Target="WAKAPI_TRUST_REVERSE_PROXY_IPS" Default="" Mode="" Description="Comma-separated IPs or CIDRs of your reverse proxy (e.g. the subnet of its Docker network, 172.19.0.0/16). Then rate limits and logs use the real visitor IP from X-Forwarded-For." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="WakaTime OAuth client ID" Target="WAKAPI_WAKATIME_CLIENT_ID" Default="" Mode="" Description="Optional: app from wakatime.com/apps with redirect URL &lt;Public URL&gt;/settings/oauth/wakatime/callback. Enables Connect with WakaTime (import and relay)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="WakaTime OAuth client secret" Target="WAKAPI_WAKATIME_CLIENT_SECRET" Default="" Mode="" Description="Client secret of that WakaTime app" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+</Container>

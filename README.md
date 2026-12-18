@@ -7,6 +7,7 @@ Docker templates for Unraid Community Applications.
 | App | What it does | Template |
 |---|---|---|
 | [wavehouse](https://github.com/niclas3332/wavehouse) | Your own music streaming app: the songs of your playlists as files on your server, played in the browser or as an app on your phone, also offline. | [`templates/wavehouse.xml`](templates/wavehouse.xml) |
+| [KanuTime](https://github.com/niclas3332/kanutime) | Self-hosted coding statistics for the WakaTime plugins (a wakapi fork): dashboard with comparisons, sessions, calendar, goals, AI coding costs, GitHub commits next to your coding time, shareable cards. English and German. | [`templates/kanutime.xml`](templates/kanutime.xml) |
 | [nginx-proxy-manager-extended](https://github.com/niclas3332/nginx-proxy-manager-extended) | Reverse proxy manager with nginx, Let's Encrypt, request analytics, an MCP server and an NPM importer. | [`templates/nginx-proxy-manager-extended.xml`](templates/nginx-proxy-manager-extended.xml) |
 | [YourSpotify-extended](https://github.com/niclas3332/YourSpotify-extended) | Self-hosted Spotify statistics with an MCP server, so Claude or ChatGPT can read your listening history and control Spotify. | [`templates/yourspotify-extended.xml`](templates/yourspotify-extended.xml) |
 
